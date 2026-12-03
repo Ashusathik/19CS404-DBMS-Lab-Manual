@@ -1,153 +1,209 @@
-# ER Diagram Workshop – Submission Template
+# Experiment 3: DML Commands
 ##  NAME : ASHRATHI S
 ## REG NO : 212224230025
 ## DATE : 23-10-2026
+## AIM
+To study and implement DML (Data Manipulation Language) commands.
 
-## Objective
-To understand and apply ER modeling concepts by creating ER diagrams for real-world applications.
+## THEORY
 
-## Purpose
-Gain hands-on experience in designing ER diagrams that represent database structure including entities, relationships, attributes, and constraints.
+### 1. INSERT INTO
+Used to add records into a relation.
+These are three type of INSERT INTO queries which are as
+A)Inserting a single record
+**Syntax (Single Row):**
+```sql
+INSERT INTO table_name (field_1, field_2, ...) VALUES (value_1, value_2, ...);
+```
+**Syntax (Multiple Rows):**
+```sql
+INSERT INTO table_name (field_1, field_2, ...) VALUES
+(value_1, value_2, ...),
+(value_3, value_4, ...);
+```
+**Syntax (Insert from another table):**
+```sql
+INSERT INTO table_name SELECT * FROM other_table WHERE condition;
+```
+### 2. UPDATE
+Used to modify records in a relation.
+Syntax:
+```sql
+UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition;
+```
+### 3. DELETE
+Used to delete records from a relation.
+**Syntax (All rows):**
+```sql
+DELETE FROM table_name;
+```
+**Syntax (Specific condition):**
+```sql
+DELETE FROM table_name WHERE condition;
+```
+### 4. SELECT
+Used to retrieve records from a table.
+**Syntax:**
+```sql
+SELECT column1, column2 FROM table_name WHERE condition;
+```
+**Question 1**
+--
+Decrease the reorder level by 30 percent where the product name contains 'cream' and quantity in stock is higher than reorder level in the products table.
+PRODUCTS TABLE
 
+```sql
+UPDATE PRODUCTS SET
+reorder_lvl=reorder_lvl*0.7
+WHERE product_name LIKE '%cream%' AND quantity>reorder_lvl;
+```
+
+**Output:**
+
+![image](https://github.com/user-attachments/assets/831656b2-aea7-4c2d-98c2-c203dd9a449e)
+
+
+**Question 2**
 ---
+Write a SQL statement to Update the hire_date of employees in department 50 to 2024-01-24.
 
-# Scenario A: City Fitness Club Management
+Employees table :
+employee_id,first_name,last_name,emailphone_number,hire_date,job_id,salary,commission_pct,manager_id,department_id
 
-**Business Context:**  
-FlexiFit Gym wants a database to manage its members, trainers, and fitness programs.
+```sql
+UPDATE EMPLOYEES SET
+HIRE_DATE='2024-01-24'
+WHERE DEPARTMENT_ID=50;
+```
 
-**Requirements:**  
-- Members register with name, membership type, and start date.  
-- Each member can join multiple programs (Yoga, Zumba, Weight Training).  
-- Trainers assigned to programs; a program may have multiple trainers.  
-- Members may book personal training sessions with trainers.  
-- Attendance recorded for each session.  
-- Payments tracked for memberships and sessions.
+**Output:**
 
-### ER Diagram:
-![WhatsApp Image 2025-08-28 at 21 41 52_0d3b2057](https://github.com/user-attachments/assets/067a8872-0a16-4d0f-80c3-cde5fbe2cb97)
+![image](https://github.com/user-attachments/assets/fb327c54-215c-4e33-92f3-ea78623da544)
 
 
-### Entities and Attributes
-
-| Entity | Attributes (PK, FK)                | Notes   |
-|--------|--------------------                |----------|
-| User   |user_id (PK), name,mobile_no, address |Identifies the user.|  
-| Permission| per_id (PK), per_module, per_name|Defines permissions granted to the user.|       
-|Trainer| trainer_id (PK), name, mobile, email|Represents trainers managing the members.|      
-| Member|mem_id (PK), mem_type, mem_name, mem_mobile, mem_email| Represents gym members.|       
-| Fitness|fit_id (PK), fit_type, fit_desc|Defines the fitness programs.|          
-
-
-### Relationships and Constraints
-
-| Relationship | Cardinality | Participation | Notes |
-|--------------|------------|---------------|-------|
-|User - Permission|1:N|Mandatory (A user must have at least one permission) | A user can have multiple permissions.|     
-| User - Trainer| N:M|Optional (User may or may not be a trainer)| A user can manage many trainers and vice versa.|
-| Trainer - Fitness|1:N|Mandatory (A trainer must be associated with at least one fitness type)|Trainers manage fitness types.|
-|Member - Fitness|N:M|Optional (Members may or may not be associated with a fitness type)|A member can be associated with multiple fitness types.|
-
-### Assumptions
-- Role-Based Access: Users have different roles (e.g., admin, trainer, member), with permissions assigned based on their role.
-- Trainer-Managed Programs: Trainers manage fitness programs, and members can join multiple fitness types, each guided by a trainer.
-- Flexible Member Participation: Members can participate in multiple fitness programs, with flexibility in the types and number of programs they join.
-
+**Question 3**
 ---
+Write a SQL query to Delete a Specific Surgery whose ID is 3 or surgeon ID is 4.
+Sample table: Surgeries
 
-# Scenario B: City Library Event & Book Lending System
+```sql
+DELETE FROM surgeries WHERE
+surgery_id=3 OR surgeon_id=4;
+```
 
-**Business Context:**  
-The Central Library wants to manage book lending and cultural events.
+**Output:**
 
-**Requirements:**  
-- Members borrow books, with loan and return dates tracked.  
-- Each book has title, author, and category.  
-- Library organizes events; members can register.  
-- Each event has one or more speakers/authors.  
-- Rooms are booked for events and study.  
-- Overdue fines apply for late returns.
-
-### ER Diagram:
-![WhatsApp Image 2025-08-28 at 21 50 47_6450048c](https://github.com/user-attachments/assets/034cadae-7259-4771-b862-b124130efb47)
+![image](https://github.com/user-attachments/assets/ca68d4a4-69eb-4f8b-ae5e-704473a52ff4)
 
 
-### Entities and Attributes
-
-| Entity | Attributes (PK, FK) | Notes |
-|--------|--------------------|-------|
-|Member|member_id (PK), name|Represents library members.|
-|Book|book_id (PK), title|Represents books available for loan.|
-|Loan|loan_id (PK), date, return_date, member_id (FK), book_id (FK)|Represents the loan transactions between members and books.|
-|Event|event_id (PK), name, date|Represents events that members can register for.|
-|Speaker|speaker_id (PK), name|Represents speakers for events.|
-
-### Relationships and Constraints
-
-| Relationship | Cardinality | Participation | Notes |
-|--------------|------------|---------------|-------|
-|Member - Loan|1:N|Mandatory (A member must have at least one loan)|A member can loan multiple books, but a loan belongs to one member.|
-|Book - Loan|1:N|Mandatory (A book must be loaned to at least one member)|A book can be loaned to multiple members over time, but a loan record is for one book.|
-|Member - Event|M:N|Optional (A member may or may not register for an event)|Members can register for many events, and each event can have many members.|
-|Speaker - Event|M:N|Optional (An event may or may not have a speaker)|An event can have multiple speakers, and a speaker can be assigned to multiple events.|
-### Assumptions
-- Member-Book Loan System: A Member can borrow multiple Books with a Loan representing each borrowing transaction, which includes the loan and return dates.
-- Event Participation: Members can register for multiple Events, and each Event can have multiple Members attending, with optional speakers.
-- Speaker-Event Association: Events may feature one or more Speakers, and a Speaker can be involved in multiple Events.
-
+**Question 4**
 ---
+Write a SQL query to Delete customers with following conditions
+'CUST_COUNTRY' is not in a list of specified countries ('UK', 'USA', 'Canada')
+'GRADE' is greater than or equal to 3
+Sample table: Customer
 
-##  Scenario C: Restaurant Table Reservation & Ordering
+```sql
+DELETE FROM Customer WHERE
+CUST_COUNTRY NOT IN('UK', 'USA', 'Canada') AND GRADE>=3;
+```
 
-###  Business Context
-A popular restaurant wants to manage *reservations, orders, and billing*.
+**Output:**
 
-###  Requirements
-- Customers can *reserve tables* or walk in.  
-- Each reservation includes *date, time, number of guests*.  
-- Customers place *food orders linked to reservations*.  
-- Each order contains *multiple dishes; dishes belong to **categories* (starter, main, dessert).  
-- *Bills* generated per reservation, including food and service charges.  
-- *Waiters* assigned to serve reservations.  
+![image](https://github.com/user-attachments/assets/9e359c5c-91ad-4a02-b4eb-0f7574001aff)
 
-###  ER Diagram
-![WhatsApp Image 2025-08-29 at 14 35 17_70104f15](https://github.com/user-attachments/assets/a20b22a6-154f-4287-be24-9239a5bfd22e)
 
-###  Entities and Attributes
-| Entity    | Attributes (PK, FK) | Notes |
-|-----------|----------------------|-------|
-| Customer  | CustomerID (PK), Name, Contact | Makes reservations |
-| Reservation | ReservationID (PK), Date, Time, Guests, CustomerID (FK), TableID (FK) | Booking info |
-| Table     | TableID (PK), Capacity, Location | Dining tables |
-| Order     | OrderID (PK), ReservationID (FK), Time | Linked to reservations |
-| Dish      | DishID (PK), Name, Category, Price | Ordered item |
-| OrderDetail | OrderID (FK), DishID (FK), Quantity | Resolves M:N |
-| Bill      | BillID (PK), ReservationID (FK), Amount, ServiceCharge | Final payment |
-| Waiter    | WaiterID (PK), Name | Assigned to reservations |
-
-###  Relationships and Constraints
-| Relationship | Cardinality | Participation | Notes |
-|--------------|-------------|---------------|-------|
-| Customer–Reservation | 1:N | Partial | A customer can have multiple reservations |
-| Reservation–Table | 1:1 | Total | One reservation per table |
-| Reservation–Order | 1:N | Total | Orders linked to reservation |
-| Order–Dish | M:N | Total | Resolved using OrderDetail |
-| Reservation–Bill | 1:1 | Total | One bill per reservation |
-| Reservation–Waiter | 1:1 | Partial | Assigned waiter |
-
-###  Assumptions
-- Each reservation *occupies one table* only.  
-- Bills always generated *per reservation*.  
-- Service charges fixed percentage (not modeled).  
-
+**Question 5**
 ---
-##  Instructions for Students
-1. Complete *all three scenarios (A, B, C)*.  
-2. Identify *entities, relationships, and attributes* for each scenario.  
-3. Draw ER diagrams using *draw.io / diagrams.net* (or hand-drawn & scanned).  
-4. Fill in *Entities, Relationships, Assumptions* tables.  
-5. Export the completed Markdown (with diagrams) as a *single PDF*.  
+Write a SQL query to Delete customers from 'customer' table where 'GRADE' is not equal to 3.
+Sample table: Customer
 
+```sql
+DELETE FROM Customer
+WHERE grade!=3;
+```
+
+**Output:**
+
+![image](https://github.com/user-attachments/assets/345855d7-f442-42df-8891-4c691b127ea3)
+
+
+**Question 6**
 ---
+Write a SQL statement to Find all those customers with all information whose names are ending with the letter 'n'.
+customer table
 
-  End of Submission Template
+```sql
+SELECT * FROM customer
+WHERE cust_name LIKE "%n";
+```
+
+**Output:**
+
+![image](https://github.com/user-attachments/assets/31e74c5d-fa2c-495d-8a9c-9e9bde737d39)
+
+
+**Question 7**
+---
+Write a SQL statement to show all the contact_name, address, city of all customers who are from 'Germany', 'Mexico' and 'Spain' countries.
+
+customers table
+
+```sql
+SELECT ContactName,Address,City FROM customers
+WHERE Country IN('Germany','Mexico','Spain');
+```
+
+**Output:**
+
+![image](https://github.com/user-attachments/assets/f4a327eb-e745-40ef-9121-8abdad0255ec)
+
+
+**Question 8**
+---
+Write a SQL query to calculate the discount amount for each product. Return product_id, original_price, discount_percentage, and discount_amount.
+Sample table: Products
+
+```sql
+SELECT product_id,original_price,discount_percentage,
+original_price*discount_percentage AS discount_amount
+FROM Products;
+```
+
+**Output:**
+
+![image](https://github.com/user-attachments/assets/ffe9394e-889e-428b-9297-bf881b0b55f4)
+
+
+**Question 9**
+---
+Write a SQL query to retrieve the year, month, and day from the hiredate column in the emp table.
+
+```sql
+SELECT STRFTIME('%Y',hiredate) AS Year,
+STRFTIME('%m',hiredate) AS Month,
+STRFTIME('%d',hiredate) AS Day FROM emp;
+```
+
+**Output:**
+
+![image](https://github.com/user-attachments/assets/acffde14-7eb4-4527-9c56-50c7c7d3647f)
+
+
+**Question 10**
+---
+Create a report that shows the capitalized FirstName and capitalized LastName renamed as FirstName and Lastname respectively and EmployeeId from the employees table sorted by EmployeeId in descending order.
+employees table
+
+```sql
+SELECT UPPER(FirstName) AS FirstName,UPPER(LastName) AS LastName,EmployeeID FROM employees
+ORDER BY EmployeeID DESC;
+```
+
+**Output:**
+
+![image](https://github.com/user-attachments/assets/0aa9423f-762a-49b0-ace8-caa5d8550296)
+
+
+## RESULT
+Thus, the SQL queries to implement DML commands have been executed successfully.
